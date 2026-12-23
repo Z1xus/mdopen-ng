@@ -17,8 +17,10 @@ for (const link of document.querySelectorAll("a.anchor:empty")) {
 }
 for (const code of document.querySelectorAll("pre > code")) {
   const lang = code.className.match(/\blanguage-([^\s]+)/)?.[1];
-  if (lang && window.hljs?.getLanguage(lang))
-    window.hljs.highlightElement(code);
+  if (lang && window.hljs) {
+    if (hljs.getLanguage(lang)) hljs.highlightElement(code);
+    else code.innerHTML = hljs.highlightAuto(code.textContent).value;
+  }
   if (!navigator.clipboard) continue;
   const block = document.createElement("div");
   block.className = "highlight-block";
